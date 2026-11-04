@@ -5,7 +5,7 @@ import { COOKIE_NAME } from '@/lib/auth';
 import { verifySessionEdge } from '@/lib/auth-edge';
 
 // The quiz-only "admin" role sees just these cards (see ADMIN_ALLOWED_PATHS in proxy.ts).
-const QUIZ_HREFS = ['/dashboard/cytiva-day', '/dashboard/lab-essentials-quiz'];
+const QUIZ_HREFS = ['/dashboard/cytiva-day', '/dashboard/lab-essentials-quiz', '/dashboard/nitrosamines-quiz'];
 
 const actions = [
   {
@@ -43,6 +43,12 @@ const actions = [
     title: 'Lab Essentials Quiz',
     description: 'Technical Seminar quiz submissions and the leaderboard.',
     icon: <path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3" />,
+  },
+  {
+    href: '/dashboard/nitrosamines-quiz',
+    title: 'Nitrosamines Quiz',
+    description: 'Nitrosamines quiz submissions and the leaderboard.',
+    icon: <path d="M12 2l8.66 5v10L12 22l-8.66-5V7L12 2Z" />,
   },
   {
     href: '/dashboard/users',

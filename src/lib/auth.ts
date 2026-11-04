@@ -62,7 +62,7 @@ export function requireSuperAdmin(req: NextRequest): SessionPayload {
   return session;
 }
 
-// Quiz hosting (Cytiva Day / Lab Essentials dashboards) is open to superAdmins and to the
+// Quiz hosting (Cytiva Day / Lab Essentials / Nitrosamines dashboards) is open to superAdmins and to the
 // quiz-only "admin" role.
 export function requireQuizHost(req: NextRequest): SessionPayload {
   const session = getSession(req);

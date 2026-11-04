@@ -543,3 +543,139 @@ export async function exportLabEssentialsEntries(): Promise<Blob> {
   if (!res.ok) throw new ApiError('Failed to export quiz submissions', { status: res.status });
   return res.blob();
 }
+
+export interface NitrosaminesQuestionView {
+  index: number;
+  total: number;
+  question: string;
+  options: string[];
+}
+
+export interface NitrosaminesAnswer {
+  question: number;
+  selectedOption: number | null;
+  correct: boolean;
+  marks: number;
+  timeTakenSeconds: number;
+}
+
+export interface NitrosaminesEntry {
+  _id: string;
+  name: string;
+  status: 'in-progress' | 'completed';
+  answers: NitrosaminesAnswer[];
+  totalScore: number;
+  totalTimeSeconds: number;
+  startedAt: string;
+  completedAt?: string;
+}
+
+export async function startNitrosamines(
+  name: string
+): Promise<{ id: string; currentQuestion: number } | { id: string; waiting: true } | { ended: true }> {
+  const res = await fetch('/api/nitrosamines/start', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name }),
+  });
+  if (!res.ok) throw new ApiError(await parseErrorMessage(res, 'Failed to start the quiz'), { status: res.status });
+  return res.json();
+}
+
+export async function getNitrosaminesEntryState(id: string): Promise<{
+  name: string;
+  status: 'in-progress' | 'completed';
+  currentQuestion: number;
+  currentQuestionElapsedSeconds: number;
+  totalScore: number;
+  totalQuestions: number;
+  marksPerQuestion: number;
+  question: NitrosaminesQuestionView | null;
+  waiting: boolean;
+  totalParticipants?: number;
+}> {
+  const res = await fetch(`/api/nitrosamines/${id}`);
+  if (!res.ok) throw new ApiError(await parseErrorMessage(res, 'Failed to load quiz progress'), { status: res.status });
+  return res.json();
+}
+
+export async function submitNitrosaminesAnswer(
+  id: string,
+  payload: { questionIndex: number; selectedOption: number | null }
+): Promise<{ completed?: boolean; currentQuestion?: number; question?: NitrosaminesQuestionView | null }> {
+  const res = await fetch(`/api/nitrosamines/${id}/answer`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok && res.status !== 409) {
+    throw new ApiError(data.message || 'Failed to submit answer', { status: res.status });
+  }
+  return data;
+}
+
+// currentQuestion is the session phase: -1 = waiting room, 0 = open (self-paced),
+// totalQuestions = ended by the host.
+export interface NitrosaminesSessionState {
+  currentQuestion: number;
+  totalQuestions: number;
+  completed: boolean;
+  totalParticipants: number;
+  completedCount: number;
+}
+
+export async function getNitrosaminesSession(): Promise<NitrosaminesSessionState> {
+  const res = await fetch('/api/nitrosamines/session');
+  if (res.status === 401 || res.status === 403) {
+    throw new ApiError('Session expired', { status: res.status });
+  }
+  if (!res.ok) throw new ApiError('Failed to load quiz session', { status: res.status });
+  return res.json();
+}
+
+export async function advanceNitrosaminesSession(): Promise<{ currentQuestion: number; completed: boolean }> {
+  const res = await fetch('/api/nitrosamines/session/next', { method: 'POST' });
+  if (res.status === 401 || res.status === 403) {
+    throw new ApiError('Session expired', { status: res.status });
+  }
+  if (!res.ok) throw new ApiError(await parseErrorMessage(res, 'Failed to advance the question'), { status: res.status });
+  return res.json();
+}
+
+// Moves the live question back to question 1. Does not delete any participant entries or scores.
+export async function resetNitrosaminesSession(): Promise<{ currentQuestion: number }> {
+  const res = await fetch('/api/nitrosamines/session/reset', { method: 'POST' });
+  if (res.status === 401 || res.status === 403) {
+    throw new ApiError('Session expired', { status: res.status });
+  }
+  if (!res.ok) throw new ApiError(await parseErrorMessage(res, 'Failed to reset the quiz session'), { status: res.status });
+  return res.json();
+}
+
+export async function getNitrosaminesEntries(): Promise<{ entries: NitrosaminesEntry[]; totalQuestions: number }> {
+  const res = await fetch('/api/nitrosamines/entries');
+  if (res.status === 401 || res.status === 403) {
+    throw new ApiError('Session expired', { status: res.status });
+  }
+  if (!res.ok) throw new ApiError('Failed to load quiz submissions', { status: res.status });
+  return res.json();
+}
+
+export async function deleteNitrosaminesEntry(id: string) {
+  const res = await fetch(`/api/nitrosamines/${id}`, { method: 'DELETE' });
+  if (res.status === 401 || res.status === 403) {
+    throw new ApiError('Session expired', { status: res.status });
+  }
+  if (!res.ok) throw new ApiError(await parseErrorMessage(res, 'Failed to delete submission'), { status: res.status });
+  return res.json();
+}
+
+export async function exportNitrosaminesEntries(): Promise<Blob> {
+  const res = await fetch('/api/nitrosamines/export');
+  if (res.status === 401 || res.status === 403) {
+    throw new ApiError('Session expired', { status: res.status });
+  }
+  if (!res.ok) throw new ApiError('Failed to export quiz submissions', { status: res.status });
+  return res.blob();
+}

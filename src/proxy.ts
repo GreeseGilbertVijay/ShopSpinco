@@ -6,11 +6,11 @@ const GUEST_ONLY_PATHS = ['/login', '/register', '/forgot-password'];
 
 // The quiz-only "admin" role can reach nothing but the quiz host dashboards (and their
 // profile page, which is where Log Out lives). Every other page sends them back to /dashboard.
-const ADMIN_ALLOWED_PATHS = ['/dashboard', '/dashboard/cytiva-day', '/dashboard/lab-essentials-quiz', '/profile'];
+const ADMIN_ALLOWED_PATHS = ['/dashboard', '/dashboard/cytiva-day', '/dashboard/lab-essentials-quiz', '/dashboard/nitrosamines-quiz', '/profile'];
 
 // Public participant quiz pages (and everything under them) that every user type — guests,
 // users, admins and superAdmins — can open.
-const PUBLIC_QUIZ_PATHS = ['/lab-essentials-quiz'];
+const PUBLIC_QUIZ_PATHS = ['/lab-essentials-quiz', '/nitrosamines-quiz'];
 
 function isPublicQuizPath(pathname: string) {
   return PUBLIC_QUIZ_PATHS.some((route) => pathname === route || pathname.startsWith(`${route}/`));
