@@ -8,6 +8,12 @@ export const metadata: Metadata = {
   title: 'ShopSpinco',
   description: 'Quality freeze-dried products, made simple.',
   icons: { icon: '/logo.png' },
+  verification: {
+    other: {
+      'norton-safeweb-site-verification':
+        'HEZVTMYHD23CYZELH2EKX0-SR83OFMTQAQEOLYMHPYG32TKB5DUUZESNTIGP2T2-WXJL0P8I07-AO7QQQRH5NWJWVO7VIH-X85T1IY0BO9-S3F5NRHDL4S1QLQ5H2VE2',
+    },
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
