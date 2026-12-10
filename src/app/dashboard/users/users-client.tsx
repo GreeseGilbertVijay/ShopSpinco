@@ -3,6 +3,8 @@
 import { useEffect, useState } from 'react';
 import { useRouter, useSearchParams, usePathname } from 'next/navigation';
 import Link from 'next/link';
+import PageHeader from '@/components/dashboard/PageHeader';
+import { buttonClasses } from '@/components/ui/Button';
 import { getUsers, ApiError, type User } from '@/lib/api';
 import { TableContainer, Table, Thead, Th, Tr, Td } from '@/components/ui/Table';
 import Tabs from '@/components/ui/Tabs';
@@ -50,13 +52,17 @@ export default function UsersClient() {
   }, [filter]);
 
   return (
-    <div className="max-w-6xl mx-auto w-full p-4 sm:p-8 text-left">
-      <Link href="/dashboard" className="inline-flex items-center gap-1 mb-4 text-sm text-gray-500 no-underline hover:text-gray-900 transition-colors">
-        &larr; Back to dashboard
-      </Link>
-      <h1 className="text-3xl sm:text-4xl font-bold text-gray-900! mb-6">Users</h1>
+    <div className="w-full p-4 sm:p-6 text-left">
+      <PageHeader
+        title="Users"
+        actions={
+          <Link href="/dashboard/create-user" className={buttonClasses({ className: 'bg-orange-600! text-white! hover:bg-orange-700!' })}>
+            + Create User
+          </Link>
+        }
+      />
 
-      <Tabs tabs={FILTER_TABS} active={filter} onChange={handleFilterChange} className="mb-6" />
+      <Tabs variant="pill" tabs={FILTER_TABS} active={filter} onChange={handleFilterChange} className="mb-6" />
 
       {status === 'loading' && (
         <div className="flex flex-col gap-2">

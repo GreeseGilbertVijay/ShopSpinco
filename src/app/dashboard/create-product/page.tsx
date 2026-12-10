@@ -24,8 +24,8 @@ export default function CreateProduct() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto w-full p-4 sm:p-8 text-left">
-      <h1 className="text-3xl sm:text-4xl font-bold text-gray-900! mb-6">Create Product</h1>
+    <div className="max-w-4xl w-full p-4 sm:p-6 text-left">
+      <h1 className="text-2xl sm:text-3xl font-bold text-gray-900! mt-0! tracking-tight mb-6">Create Product</h1>
       <ProductForm
         key={formKey}
         onSubmit={handleSubmit}

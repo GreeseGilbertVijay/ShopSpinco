@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import Link from 'next/link';
 import {
   getCytivaDayEntries,
   deleteCytivaDayEntry,
@@ -214,12 +213,9 @@ export default function CytivaDayDashboard() {
   }
 
   return (
-    <div className="max-w-6xl mx-auto w-full p-4 sm:p-8 text-left">
-      <Link href="/dashboard" className="inline-flex items-center gap-1 mb-4 text-sm text-gray-500 no-underline hover:text-gray-900 transition-colors">
-        &larr; Back to dashboard
-      </Link>
+    <div className="w-full p-4 sm:p-6 text-left">
       <div className="flex flex-wrap items-start justify-between gap-3 mb-1">
-        <h1 className="text-3xl sm:text-4xl font-bold text-gray-900! mb-1">Cytiva Day Quiz</h1>
+        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900! mt-0! tracking-tight mb-1">Cytiva Day Quiz</h1>
         {status === 'ready' && entries.length > 0 && (
           <button type="button" className={buttonClasses()} onClick={handleExport} disabled={exporting}>
             {exporting ? 'Exporting...' : 'Export to Excel'}
@@ -228,7 +224,7 @@ export default function CytivaDayDashboard() {
       </div>
       <p className="text-gray-500 mb-6">Live quiz submissions and the current leaderboard.</p>
 
-      <Tabs
+      <Tabs variant="pill"
         className="mb-6"
         active={tab}
         onChange={setTab}

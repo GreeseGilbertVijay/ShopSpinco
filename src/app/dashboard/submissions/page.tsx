@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import Link from 'next/link';
 import { getQuotes, exportQuotes, deleteQuote, ApiError, type Quote, type FreezeDryerDetails } from '@/lib/api';
 import ConfirmDialog from '@/components/ConfirmDialog';
 import { TableContainer, Table, Thead, Th, Tr, Td } from '@/components/ui/Table';
@@ -179,11 +178,8 @@ export default function Submissions() {
   }
 
   return (
-    <div className="max-w-7xl mx-auto w-full p-4 sm:p-8 text-left">
-      <Link href="/dashboard" className="inline-flex items-center gap-1 mb-4 text-sm text-gray-500 no-underline hover:text-gray-900 transition-colors">
-        &larr; Back to dashboard
-      </Link>
-      <h1 className="text-3xl sm:text-4xl font-bold text-gray-900! mb-6">Submissions</h1>
+    <div className="w-full p-4 sm:p-6 text-left">
+      <h1 className="text-2xl sm:text-3xl font-bold text-gray-900! mt-0! tracking-tight mb-6">Submissions</h1>
 
       {status === 'ready' && quotes.length > 0 && (
         <div className="flex flex-wrap items-end gap-3 mb-6">

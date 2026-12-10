@@ -37,7 +37,7 @@ export default function EditProductClient({ id }: { id: string }) {
 
   if (loadStatus === 'loading') {
     return (
-      <div className="max-w-4xl mx-auto w-full p-4 sm:p-8">
+      <div className="max-w-4xl w-full p-4 sm:p-6">
         <div className="skeleton h-9 w-1/3 rounded-md mb-6" />
         <div className="skeleton h-64 w-full rounded-xl" />
       </div>
@@ -45,7 +45,7 @@ export default function EditProductClient({ id }: { id: string }) {
   }
   if (loadStatus === 'error' || !product) {
     return (
-      <div className="max-w-3xl mx-auto w-full p-4 sm:p-8">
+      <div className="max-w-4xl w-full p-4 sm:p-6">
         <EmptyState
           title="Product not found"
           action={
@@ -59,11 +59,11 @@ export default function EditProductClient({ id }: { id: string }) {
   }
 
   return (
-    <div className="max-w-4xl mx-auto w-full p-4 sm:p-8 text-left">
-      <Link href="/dashboard" className="inline-flex items-center gap-1 mb-4 text-sm text-gray-500 no-underline hover:text-gray-900 transition-colors">
-        &larr; Back to dashboard
+    <div className="max-w-4xl w-full p-4 sm:p-6 text-left">
+      <Link href="/dashboard/products" className="inline-flex items-center gap-1 mb-4 text-sm text-gray-500 no-underline hover:text-gray-900 transition-colors">
+        &larr; Back to products
       </Link>
-      <h1 className="text-3xl sm:text-4xl font-bold text-gray-900! mb-6">Edit Product</h1>
+      <h1 className="text-2xl sm:text-3xl font-bold text-gray-900! mt-0! tracking-tight mb-6">Edit Product</h1>
       <ProductForm
         initialValues={product}
         onSubmit={handleSubmit}

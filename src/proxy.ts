@@ -5,8 +5,8 @@ import { verifySessionEdge } from '@/lib/auth-edge';
 const GUEST_ONLY_PATHS = ['/login', '/register', '/forgot-password'];
 
 // The quiz-only "admin" role can reach nothing but the quiz host dashboards (and their
-// profile page, which is where Log Out lives). Every other page sends them back to /dashboard.
-const ADMIN_ALLOWED_PATHS = ['/dashboard', '/dashboard/cytiva-day', '/dashboard/lab-essentials-quiz', '/dashboard/nitrosamines-quiz', '/profile'];
+// portal profile page, which is where Log Out lives). Every other page sends them back to /dashboard.
+const ADMIN_ALLOWED_PATHS = ['/dashboard', '/dashboard/cytiva-day', '/dashboard/lab-essentials-quiz', '/dashboard/nitrosamines-quiz', '/dashboard/profile'];
 
 // Public participant quiz pages (and everything under them) that every user type — guests,
 // users, admins and superAdmins — can open.
@@ -24,6 +24,11 @@ export async function proxy(req: NextRequest) {
 
   const token = req.cookies.get(COOKIE_NAME)?.value;
   const session = token ? await verifySessionEdge(token) : null;
+
+  // Super admins and admins get the portal-styled profile inside the dashboard shell.
+  if (pathname === '/profile' && (session?.role === 'superAdmin' || session?.role === 'admin')) {
+    return NextResponse.redirect(new URL('/dashboard/profile', req.url));
+  }
 
   if (session?.role === 'admin') {
     if (!ADMIN_ALLOWED_PATHS.includes(pathname)) {

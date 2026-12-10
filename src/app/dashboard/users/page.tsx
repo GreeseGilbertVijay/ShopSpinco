@@ -3,7 +3,7 @@ import UsersClient from './users-client';
 
 function UsersSkeleton() {
   return (
-    <div className="max-w-6xl mx-auto w-full p-4 sm:p-8">
+    <div className="w-full p-4 sm:p-6">
       <div className="skeleton h-9 w-32 rounded-md mb-6" />
       <div className="flex flex-col gap-2">
         {Array.from({ length: 5 }).map((_, i) => (

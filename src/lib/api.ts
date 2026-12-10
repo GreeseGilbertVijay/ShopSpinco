@@ -202,6 +202,24 @@ export async function getUsers(role?: string): Promise<User[]> {
   return res.json();
 }
 
+export async function createUser(input: {
+  name: string;
+  email: string;
+  password: string;
+  role: 'admin' | 'customer';
+}): Promise<User> {
+  const res = await fetch('/api/auth/users', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(input),
+  });
+  if (res.status === 401 || res.status === 403) {
+    throw new ApiError('Session expired', { status: res.status });
+  }
+  if (!res.ok) throw new ApiError(await parseErrorMessage(res, 'Failed to create user'), { status: res.status });
+  return res.json();
+}
+
 export async function createProduct(product: ProductInput): Promise<Product> {
   const res = await fetch('/api/products', {
     method: 'POST',

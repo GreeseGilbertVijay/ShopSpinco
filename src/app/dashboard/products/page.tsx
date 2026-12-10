@@ -62,13 +62,10 @@ export default function ProductList() {
   }
 
   return (
-    <div className="max-w-5xl mx-auto w-full p-4 sm:p-8 text-left">
-      <Link href="/dashboard" className="inline-flex items-center gap-1 mb-4 text-sm text-gray-500 no-underline hover:text-gray-900 transition-colors">
-        &larr; Back to dashboard
-      </Link>
+    <div className="w-full p-4 sm:p-6 text-left">
 
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-        <h1 className="text-3xl sm:text-4xl font-bold text-gray-900!">Products</h1>
+        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900! mt-0! tracking-tight">Products</h1>
         <Link href="/dashboard/create-product" className={buttonClasses()}>
           + Create Product
         </Link>
