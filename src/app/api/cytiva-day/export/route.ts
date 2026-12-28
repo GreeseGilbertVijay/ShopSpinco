@@ -66,7 +66,7 @@ export async function GET(req: NextRequest) {
     return new NextResponse(buffer, {
       headers: {
         'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-        'Content-Disposition': 'attachment; filename="cytiva-day.xlsx"',
+        'Content-Disposition': 'attachment; filename="cytiva-product-category-quiz.xlsx"',
       },
     });
   } catch (err) {

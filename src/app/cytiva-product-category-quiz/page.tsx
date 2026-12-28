@@ -27,9 +27,9 @@ export default function CytivaDayStartPage() {
       }
       sessionStorage.setItem('cytivaDayId', result.id);
       if ('waiting' in result) {
-        router.push(`/cytiva-day/waiting?sid=${result.id}`);
+        router.push(`/cytiva-product-category-quiz/waiting?sid=${result.id}`);
       } else {
-        router.push(`/cytiva-day/question/${result.currentQuestion + 1}?sid=${result.id}`);
+        router.push(`/cytiva-product-category-quiz/question/${result.currentQuestion + 1}?sid=${result.id}`);
       }
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Failed to start the quiz. Please try again.');
@@ -40,7 +40,7 @@ export default function CytivaDayStartPage() {
   return (
     <div className="min-h-screen w-full flex items-center justify-center bg-gray-50 p-4">
       <Card className="w-full max-w-md p-6 sm:p-8 text-center shadow-lifted bg-[#e4f7f4]!">
-        <h1 className="text-2xl! sm:text-4xl! font-bold text-[#008f88]! mb-1">Cytiva Day Quiz</h1>
+        <h1 className="text-2xl! sm:text-4xl! font-bold text-[#008f88]! mb-1">Cytiva Product Category Quiz</h1>
 
         {ended ? (
           <p className="text-sm sm:text-base text-[#008f88] mt-4">

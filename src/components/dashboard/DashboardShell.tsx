@@ -42,7 +42,7 @@ const QUIZ_GROUP: NavGroup = {
   label: 'Quizzes',
   icon: icons.quiz,
   children: [
-    { label: 'Cytiva Day Quiz', href: '/dashboard/cytiva-day' },
+    { label: 'Cytiva Product Category Quiz', href: '/dashboard/cytiva-product-category-quiz' },
     { label: 'Lab Essentials Quiz', href: '/dashboard/lab-essentials-quiz' },
     { label: 'Nitrosamines Quiz', href: '/dashboard/nitrosamines-quiz' },
   ],

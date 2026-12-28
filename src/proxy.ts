@@ -6,7 +6,7 @@ const GUEST_ONLY_PATHS = ['/login', '/register', '/forgot-password'];
 
 // The quiz-only "admin" role can reach nothing but the quiz host dashboards (and their
 // portal profile page, which is where Log Out lives). Every other page sends them back to /dashboard.
-const ADMIN_ALLOWED_PATHS = ['/dashboard', '/dashboard/cytiva-day', '/dashboard/lab-essentials-quiz', '/dashboard/nitrosamines-quiz', '/dashboard/profile'];
+const ADMIN_ALLOWED_PATHS = ['/dashboard', '/dashboard/cytiva-product-category-quiz', '/dashboard/lab-essentials-quiz', '/dashboard/nitrosamines-quiz', '/dashboard/profile'];
 
 // Public participant quiz pages (and everything under them) that every user type — guests,
 // users, admins and superAdmins — can open.

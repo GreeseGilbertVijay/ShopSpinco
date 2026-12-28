@@ -177,7 +177,7 @@ export default function CytivaDayDashboard() {
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.download = 'cytiva-day.xlsx';
+      link.download = 'cytiva-product-category-quiz.xlsx';
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -215,7 +215,7 @@ export default function CytivaDayDashboard() {
   return (
     <div className="w-full p-4 sm:p-6 text-left">
       <div className="flex flex-wrap items-start justify-between gap-3 mb-1">
-        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900! mt-0! tracking-tight mb-1">Cytiva Day Quiz</h1>
+        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900! mt-0! tracking-tight mb-1">Cytiva Product Category Quiz</h1>
         {status === 'ready' && entries.length > 0 && (
           <button type="button" className={buttonClasses()} onClick={handleExport} disabled={exporting}>
             {exporting ? 'Exporting...' : 'Export to Excel'}

@@ -60,7 +60,7 @@ export default function QuestionClient({ pageIndex }: { pageIndex: string }) {
   // Load (or resync) quiz state for this question, then start its stopwatch.
   useEffect(() => {
     if (!sid || Number.isNaN(zeroBasedIndex)) {
-      router.replace('/cytiva-day');
+      router.replace('/cytiva-product-category-quiz');
       return;
     }
     let cancelled = false;
@@ -69,15 +69,15 @@ export default function QuestionClient({ pageIndex }: { pageIndex: string }) {
       .then((state) => {
         if (cancelled) return;
         if (state.status === 'completed') {
-          router.replace(`/cytiva-day/complete?sid=${sid}`);
+          router.replace(`/cytiva-product-category-quiz/complete?sid=${sid}`);
           return;
         }
         if (state.currentQuestion < 0) {
-          router.replace(`/cytiva-day/waiting?sid=${sid}`);
+          router.replace(`/cytiva-product-category-quiz/waiting?sid=${sid}`);
           return;
         }
         if (state.currentQuestion !== zeroBasedIndex) {
-          router.replace(`/cytiva-day/question/${state.currentQuestion + 1}?sid=${sid}`);
+          router.replace(`/cytiva-product-category-quiz/question/${state.currentQuestion + 1}?sid=${sid}`);
           return;
         }
 
@@ -102,7 +102,7 @@ export default function QuestionClient({ pageIndex }: { pageIndex: string }) {
         }
       })
       .catch(() => {
-        if (!cancelled) router.replace('/cytiva-day');
+        if (!cancelled) router.replace('/cytiva-product-category-quiz');
       });
 
     return () => {
@@ -123,15 +123,15 @@ export default function QuestionClient({ pageIndex }: { pageIndex: string }) {
       getCytivaDayEntryState(sid)
         .then((state) => {
           if (state.status === 'completed') {
-            router.replace(`/cytiva-day/complete?sid=${sid}`);
+            router.replace(`/cytiva-product-category-quiz/complete?sid=${sid}`);
             return;
           }
           if (state.currentQuestion < 0) {
-            router.replace(`/cytiva-day/waiting?sid=${sid}`);
+            router.replace(`/cytiva-product-category-quiz/waiting?sid=${sid}`);
             return;
           }
           if (state.currentQuestion !== zeroBasedIndex) {
-            router.replace(`/cytiva-day/question/${state.currentQuestion + 1}?sid=${sid}`);
+            router.replace(`/cytiva-product-category-quiz/question/${state.currentQuestion + 1}?sid=${sid}`);
             return;
           }
           setAnsweredCount(state.answeredCount ?? null);

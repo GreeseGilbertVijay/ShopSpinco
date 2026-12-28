@@ -85,7 +85,7 @@ interface QuizRow {
 }
 
 const QUIZZES = [
-  { title: 'Cytiva Day Quiz', href: '/dashboard/cytiva-day', getEntries: getCytivaDayEntries, getSession: getCytivaDaySession, live: true },
+  { title: 'Cytiva Product Category Quiz', href: '/dashboard/cytiva-product-category-quiz', getEntries: getCytivaDayEntries, getSession: getCytivaDaySession, live: true },
   { title: 'Lab Essentials Quiz', href: '/dashboard/lab-essentials-quiz', getEntries: getLabEssentialsEntries, getSession: getLabEssentialsSession, live: false },
   { title: 'Nitrosamines Quiz', href: '/dashboard/nitrosamines-quiz', getEntries: getNitrosaminesEntries, getSession: getNitrosaminesSession, live: false },
 ];

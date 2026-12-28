@@ -18,7 +18,7 @@ export default function WaitingClient() {
 
   useEffect(() => {
     if (!sid) {
-      router.replace('/cytiva-day');
+      router.replace('/cytiva-product-category-quiz');
       return;
     }
     let cancelled = false;
@@ -28,11 +28,11 @@ export default function WaitingClient() {
         .then((state) => {
           if (cancelled) return;
           if (state.status === 'completed') {
-            router.replace(`/cytiva-day/complete?sid=${sid}`);
+            router.replace(`/cytiva-product-category-quiz/complete?sid=${sid}`);
             return;
           }
           if (state.currentQuestion >= 0) {
-            router.replace(`/cytiva-day/question/${state.currentQuestion + 1}?sid=${sid}`);
+            router.replace(`/cytiva-product-category-quiz/question/${state.currentQuestion + 1}?sid=${sid}`);
             return;
           }
           setName(state.name);

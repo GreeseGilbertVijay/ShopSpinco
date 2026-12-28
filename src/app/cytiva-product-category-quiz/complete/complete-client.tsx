@@ -17,7 +17,7 @@ export default function CytivaDayCompleteClient() {
 
   useEffect(() => {
     if (!sid) {
-      router.replace('/cytiva-day');
+      router.replace('/cytiva-product-category-quiz');
       return;
     }
     let cancelled = false;
@@ -27,9 +27,9 @@ export default function CytivaDayCompleteClient() {
         if (cancelled) return;
         if (state.status !== 'completed') {
           if (state.currentQuestion < 0) {
-            router.replace(`/cytiva-day/waiting?sid=${sid}`);
+            router.replace(`/cytiva-product-category-quiz/waiting?sid=${sid}`);
           } else {
-            router.replace(`/cytiva-day/question/${state.currentQuestion + 1}?sid=${sid}`);
+            router.replace(`/cytiva-product-category-quiz/question/${state.currentQuestion + 1}?sid=${sid}`);
           }
           return;
         }
@@ -61,7 +61,7 @@ export default function CytivaDayCompleteClient() {
               </svg>
             </span>
             <h1 className="text-2xl! sm:text-4xl! font-bold text-[#008f88]! mb-1">Nice work, {name}!</h1>
-            <p className="text-sm sm:text-base text-[#008f88] mb-6">You&apos;ve completed the Cytiva Day quiz.</p>
+            <p className="text-sm sm:text-base text-[#008f88] mb-6">You&apos;ve completed the Cytiva Product Category Quiz.</p>
 
             <div className="rounded-xl bg-accent-subtle px-6 py-5">
               <p className="text-xs uppercase tracking-wide text-[#008f88] mb-1">Your score</p>
