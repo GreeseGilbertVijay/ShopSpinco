@@ -2,6 +2,8 @@
 // Do not import this file from a 'use client' component.
 
 export interface CytivaDayQuestion {
+  // Product category, used as the competency area on the scorecard.
+  category: string;
   question: string;
   options: string[];
   correctIndex: number;
@@ -10,8 +12,8 @@ export interface CytivaDayQuestion {
 export const MARKS_PER_QUESTION = 10;
 
 export const CYTIVA_DAY_QUESTIONS: CytivaDayQuestion[] = [
-  // Gradient Media
   {
+    category: 'Gradient Media',
     question:
       'Which of the following cell types can be isolated using density gradient centrifugation?',
     options: [
@@ -23,6 +25,7 @@ export const CYTIVA_DAY_QUESTIONS: CytivaDayQuestion[] = [
     correctIndex: 3,
   },
   {
+    category: 'Gradient Media',
     question:
       'Which of the following properties is most important when selecting a density gradient medium for isolating viable cells?',
     options: [
@@ -34,6 +37,7 @@ export const CYTIVA_DAY_QUESTIONS: CytivaDayQuestion[] = [
     correctIndex: 1,
   },
   {
+    category: 'Gradient Media',
     question:
       'A researcher wants to isolate specific cell populations from a heterogeneous biological sample. Which approach would be most appropriate?',
     options: [
@@ -45,6 +49,7 @@ export const CYTIVA_DAY_QUESTIONS: CytivaDayQuestion[] = [
     correctIndex: 2,
   },
   {
+    category: 'Gradient Media',
     question:
       'A customer is working on isolating subcellular organelles from tissue homogenates. What is the most important consideration when recommending a density gradient medium?',
     options: [
@@ -56,6 +61,7 @@ export const CYTIVA_DAY_QUESTIONS: CytivaDayQuestion[] = [
     correctIndex: 1,
   },
   {
+    category: 'Gradient Media',
     question:
       'What is the fundamental difference between continuous and discontinuous density gradients?',
     options: [
@@ -66,8 +72,8 @@ export const CYTIVA_DAY_QUESTIONS: CytivaDayQuestion[] = [
     ],
     correctIndex: 0,
   },
-  // Impurity Analysis
   {
+    category: 'Impurity Analysis',
     question:
       'Which of the following customers would be the most relevant target audience for Cytiva HCP and PrismA ELISA kits?',
     options: [
@@ -79,6 +85,7 @@ export const CYTIVA_DAY_QUESTIONS: CytivaDayQuestion[] = [
     correctIndex: 1,
   },
   {
+    category: 'Impurity Analysis',
     question:
       'What is the primary purpose of an HCP ELISA assay during biopharmaceutical manufacturing?',
     options: [
@@ -90,6 +97,7 @@ export const CYTIVA_DAY_QUESTIONS: CytivaDayQuestion[] = [
     correctIndex: 1,
   },
   {
+    category: 'Impurity Analysis',
     question:
       'Why is monitoring residual HCP levels important during the manufacturing of therapeutic proteins?',
     options: [
@@ -101,6 +109,7 @@ export const CYTIVA_DAY_QUESTIONS: CytivaDayQuestion[] = [
     correctIndex: 1,
   },
   {
+    category: 'Impurity Analysis',
     question:
       'What is the primary purpose of a Protein A ELISA assay in monoclonal antibody manufacturing?',
     options: [
@@ -112,6 +121,7 @@ export const CYTIVA_DAY_QUESTIONS: CytivaDayQuestion[] = [
     correctIndex: 0,
   },
   {
+    category: 'Impurity Analysis',
     question:
       'During monoclonal antibody purification, a customer is using Protein A affinity chromatography. Why is it important to monitor residual Protein A in the purified product?',
     options: [
@@ -122,8 +132,8 @@ export const CYTIVA_DAY_QUESTIONS: CytivaDayQuestion[] = [
     ],
     correctIndex: 1,
   },
-  // Mag Beads extraction Kits
   {
+    category: 'Mag Beads Extraction Kits',
     question:
       'What is the primary principle behind magnetic bead-based DNA extraction?',
     options: [
@@ -135,6 +145,7 @@ export const CYTIVA_DAY_QUESTIONS: CytivaDayQuestion[] = [
     correctIndex: 1,
   },
   {
+    category: 'Mag Beads Extraction Kits',
     question:
       'What is the primary advantage of using magnetic beads over conventional spin-column-based DNA extraction methods?',
     options: [
@@ -146,6 +157,7 @@ export const CYTIVA_DAY_QUESTIONS: CytivaDayQuestion[] = [
     correctIndex: 1,
   },
   {
+    category: 'Mag Beads Extraction Kits',
     question:
       'Which of the following nucleic acid types can generally be isolated using appropriately designed magnetic bead-based extraction chemistry?',
     options: [
@@ -157,6 +169,7 @@ export const CYTIVA_DAY_QUESTIONS: CytivaDayQuestion[] = [
     correctIndex: 2,
   },
   {
+    category: 'Mag Beads Extraction Kits',
     question:
       'A customer is processing hundreds of biological samples daily and wants to reduce manual intervention while improving extraction throughput.\nWhich feature of magnetic bead-based DNA extraction would be most beneficial?',
     options: [
@@ -168,6 +181,7 @@ export const CYTIVA_DAY_QUESTIONS: CytivaDayQuestion[] = [
     correctIndex: 1,
   },
   {
+    category: 'Mag Beads Extraction Kits',
     question:
       'Which of the following sample types can potentially be processed using appropriately optimized magnetic bead-based DNA extraction protocols?',
     options: [
@@ -178,8 +192,8 @@ export const CYTIVA_DAY_QUESTIONS: CytivaDayQuestion[] = [
     ],
     correctIndex: 3,
   },
-  // Western Blotting
   {
+    category: 'Western Blotting',
     question:
       'Which Cytiva product is commonly used for protein transfer during Western blotting?',
     options: [
@@ -191,6 +205,7 @@ export const CYTIVA_DAY_QUESTIONS: CytivaDayQuestion[] = [
     correctIndex: 0,
   },
   {
+    category: 'Western Blotting',
     question:
       'Which membrane is available from Cytiva for Western blotting?',
     options: [
@@ -202,6 +217,7 @@ export const CYTIVA_DAY_QUESTIONS: CytivaDayQuestion[] = [
     correctIndex: 0,
   },
   {
+    category: 'Western Blotting',
     question:
       'What is the primary function of blocking buffer in Western blotting?',
     options: [
@@ -213,6 +229,7 @@ export const CYTIVA_DAY_QUESTIONS: CytivaDayQuestion[] = [
     correctIndex: 1,
   },
   {
+    category: 'Western Blotting',
     question:
       'Which detection method is commonly used with HRP-conjugated secondary antibodies?',
     options: [
@@ -224,6 +241,7 @@ export const CYTIVA_DAY_QUESTIONS: CytivaDayQuestion[] = [
     correctIndex: 1,
   },
   {
+    category: 'Western Blotting',
     question:
       'What is the purpose of a stripping buffer in Western blotting?',
     options: [
@@ -234,8 +252,8 @@ export const CYTIVA_DAY_QUESTIONS: CytivaDayQuestion[] = [
     ],
     correctIndex: 0,
   },
-  // Tagged protein purification
   {
+    category: 'Tagged Protein Purification',
     question:
       'What is the primary mechanism behind His-tagged protein purification using HisTrap columns?',
     options: [
@@ -247,6 +265,7 @@ export const CYTIVA_DAY_QUESTIONS: CytivaDayQuestion[] = [
     correctIndex: 1,
   },
   {
+    category: 'Tagged Protein Purification',
     question:
       'What is the primary role of imidazole in His-tag purification?',
     options: [
@@ -258,6 +277,7 @@ export const CYTIVA_DAY_QUESTIONS: CytivaDayQuestion[] = [
     correctIndex: 1,
   },
   {
+    category: 'Tagged Protein Purification',
     question:
       'Which Cytiva affinity resin is commonly used for GST-tagged protein purification?',
     options: [
@@ -269,6 +289,7 @@ export const CYTIVA_DAY_QUESTIONS: CytivaDayQuestion[] = [
     correctIndex: 1,
   },
   {
+    category: 'Tagged Protein Purification',
     question:
       'During His-tag purification, the target protein is detected in the flow-through fraction. What could be the reason?',
     options: [
@@ -280,6 +301,7 @@ export const CYTIVA_DAY_QUESTIONS: CytivaDayQuestion[] = [
     correctIndex: 0,
   },
   {
+    category: 'Tagged Protein Purification',
     question:
       'Why is EDTA generally avoided in the binding buffer during Ni Sepharose affinity purification?',
     options: [
@@ -291,6 +313,7 @@ export const CYTIVA_DAY_QUESTIONS: CytivaDayQuestion[] = [
     correctIndex: 1,
   },
   {
+    category: 'Tagged Protein Purification',
     question:
       'Which Cytiva affinity chromatography product is designed for purification of Strep-tag II fusion proteins?',
     options: [
@@ -301,8 +324,8 @@ export const CYTIVA_DAY_QUESTIONS: CytivaDayQuestion[] = [
     ],
     correctIndex: 1,
   },
-  // Centrifugal filter
   {
+    category: 'Centrifugal Filter',
     question:
       'What is the primary principle behind protein concentration using a centrifugal filter?',
     options: [
@@ -314,6 +337,7 @@ export const CYTIVA_DAY_QUESTIONS: CytivaDayQuestion[] = [
     correctIndex: 1,
   },
   {
+    category: 'Centrifugal Filter',
     question:
       'What does MWCO (Molecular Weight Cut-Off) indicate in a centrifugal filter?',
     options: [
@@ -325,6 +349,7 @@ export const CYTIVA_DAY_QUESTIONS: CytivaDayQuestion[] = [
     correctIndex: 1,
   },
   {
+    category: 'Centrifugal Filter',
     question:
       'A researcher wants to concentrate a 50 kDa protein. Which MWCO would generally be a suitable starting choice?',
     options: [
@@ -336,6 +361,7 @@ export const CYTIVA_DAY_QUESTIONS: CytivaDayQuestion[] = [
     correctIndex: 2,
   },
   {
+    category: 'Centrifugal Filter',
     question:
       'During centrifugal filtration, why do salts and other small molecules pass through the membrane?',
     options: [
@@ -347,6 +373,7 @@ export const CYTIVA_DAY_QUESTIONS: CytivaDayQuestion[] = [
     correctIndex: 1,
   },
   {
+    category: 'Centrifugal Filter',
     question:
       'How can buffer exchange be performed using a centrifugal filter?',
     options: [
@@ -357,8 +384,8 @@ export const CYTIVA_DAY_QUESTIONS: CytivaDayQuestion[] = [
     ],
     correctIndex: 1,
   },
-  // Cell culture media
   {
+    category: 'Cell Culture Media',
     question:
       'What is the primary function of cell culture media in mammalian cell culture?',
     options: [
@@ -370,6 +397,7 @@ export const CYTIVA_DAY_QUESTIONS: CytivaDayQuestion[] = [
     correctIndex: 1,
   },
   {
+    category: 'Cell Culture Media',
     question:
       'What is the key difference between chemically defined media and serum-containing media?',
     options: [
@@ -381,6 +409,7 @@ export const CYTIVA_DAY_QUESTIONS: CytivaDayQuestion[] = [
     correctIndex: 1,
   },
   {
+    category: 'Cell Culture Media',
     question:
       'Which of the following cell lines is commonly used in biopharmaceutical manufacturing for the production of therapeutic monoclonal antibodies?',
     options: [
@@ -392,6 +421,7 @@ export const CYTIVA_DAY_QUESTIONS: CytivaDayQuestion[] = [
     correctIndex: 0,
   },
   {
+    category: 'Cell Culture Media',
     question:
       'A biopharmaceutical customer wants to transition from serum-containing media to serum-free or chemically defined media for monoclonal antibody production.\nWhat would be the most important benefit of this transition?',
     options: [
@@ -403,6 +433,7 @@ export const CYTIVA_DAY_QUESTIONS: CytivaDayQuestion[] = [
     correctIndex: 1,
   },
   {
+    category: 'Cell Culture Media',
     question:
       'Which of the following buffers is commonly used to maintain physiological pH in mammalian cell culture?',
     options: [
@@ -414,6 +445,7 @@ export const CYTIVA_DAY_QUESTIONS: CytivaDayQuestion[] = [
     correctIndex: 1,
   },
   {
+    category: 'Cell Culture Media',
     question:
       'Which combination of antibiotics is commonly used to control bacterial contamination in mammalian cell culture?',
     options: [
@@ -425,6 +457,7 @@ export const CYTIVA_DAY_QUESTIONS: CytivaDayQuestion[] = [
     correctIndex: 0,
   },
   {
+    category: 'Cell Culture Media',
     question:
       'What is the primary function of trypsin in adherent mammalian cell culture?',
     options: [

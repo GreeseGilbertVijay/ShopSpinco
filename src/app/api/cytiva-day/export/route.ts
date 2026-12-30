@@ -23,7 +23,7 @@ export async function GET(req: NextRequest) {
     submissionsSheet.columns = [
       { header: 'Name', key: 'name', width: 24 },
       { header: 'Status', key: 'status', width: 16 },
-      { header: 'Progress', key: 'progress', width: 14 },
+      { header: 'Questions Answered', key: 'answered', width: 20 },
       { header: 'Score', key: 'score', width: 10 },
       { header: 'Total Time (s)', key: 'time', width: 16 },
       { header: 'Started', key: 'started', width: 22 },
@@ -34,7 +34,7 @@ export async function GET(req: NextRequest) {
       submissionsSheet.addRow({
         name: entry.name,
         status: entry.status === 'completed' ? 'Completed' : 'In progress',
-        progress: `${entry.status === 'completed' ? CYTIVA_DAY_QUESTIONS.length : entry.answers.length} / ${CYTIVA_DAY_QUESTIONS.length}`,
+        answered: `${entry.answers.filter((a) => a.selectedOption !== null).length} / ${CYTIVA_DAY_QUESTIONS.length}`,
         score: entry.totalScore,
         time: entry.totalTimeSeconds,
         started: entry.startedAt.toLocaleString(),

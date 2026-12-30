@@ -11,6 +11,7 @@ import {
   resetCytivaDaySession,
   ApiError,
   type CytivaDayEntry,
+  type CytivaScorecard,
   type CytivaDaySessionState,
 } from '@/lib/api';
 import { TableContainer, Table, Thead, Th, Tr, Td } from '@/components/ui/Table';
@@ -20,6 +21,7 @@ import Badge from '@/components/ui/Badge';
 import Tabs from '@/components/ui/Tabs';
 import Card from '@/components/ui/Card';
 import { buttonClasses } from '@/components/ui/Button';
+import CytivaScorecards from '@/components/dashboard/CytivaScorecards';
 import ConfirmDialog from '@/components/ConfirmDialog';
 
 const POLL_INTERVAL_MS = 5000;
@@ -40,9 +42,11 @@ function DeleteIcon() {
 export default function CytivaDayDashboard() {
   const router = useRouter();
   const [entries, setEntries] = useState<CytivaDayEntry[]>([]);
+  const [scorecards, setScorecards] = useState<CytivaScorecard[]>([]);
+  const [excludedFromScorecards, setExcludedFromScorecards] = useState(0);
   const [totalQuestions, setTotalQuestions] = useState(0);
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
-  const [tab, setTab] = useState<'live' | 'submissions' | 'leaderboard'>('live');
+  const [tab, setTab] = useState<'live' | 'submissions' | 'leaderboard' | 'scorecard'>('live');
   const [exporting, setExporting] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [pendingDelete, setPendingDelete] = useState<CytivaDayEntry | null>(null);
@@ -61,6 +65,8 @@ export default function CytivaDayDashboard() {
           if (cancelled) return;
           setEntries(data.entries);
           setTotalQuestions(data.totalQuestions);
+          setScorecards(data.scorecards);
+          setExcludedFromScorecards(data.excludedFromScorecards);
           setStatus('ready');
         })
         .catch((err) => {
@@ -232,6 +238,7 @@ export default function CytivaDayDashboard() {
           { key: 'live', label: 'Live Control' },
           { key: 'submissions', label: `Submissions (${entries.length})` },
           { key: 'leaderboard', label: `Leaderboard${session && !session.completed ? ' (Live)' : ''} (${leaderboard.length})` },
+          { key: 'scorecard', label: `Competency Scorecard (${scorecards.length})` },
         ]}
       />
 
@@ -329,7 +336,7 @@ export default function CytivaDayDashboard() {
           <Table>
             <Thead>
               <tr>
-                {['Name', 'Status', 'Progress', 'Score', 'Total Time', 'Started', 'Completed', 'Actions'].map((h) => (
+                {['Name', 'Status', 'Questions Answered', 'Score', 'Total Time', 'Started', 'Completed', 'Actions'].map((h) => (
                   <Th key={h}>{h}</Th>
                 ))}
               </tr>
@@ -343,10 +350,8 @@ export default function CytivaDayDashboard() {
                       {entry.status === 'completed' ? 'Completed' : 'In progress'}
                     </Badge>
                   </Td>
-                  <Td>
-                    {entry.status === 'completed'
-                      ? `${totalQuestions} / ${totalQuestions}`
-                      : `${entry.answers.length} / ${totalQuestions}`}
+                  <Td className="tabular-nums">
+                    {entry.answers.filter((a) => a.selectedOption !== null).length} / {totalQuestions}
                   </Td>
                   <Td>{entry.totalScore}</Td>
                   <Td>{entry.totalTimeSeconds}s</Td>
@@ -415,6 +420,10 @@ export default function CytivaDayDashboard() {
             </tbody>
           </Table>
         </TableContainer>
+      )}
+
+      {status === 'ready' && tab === 'scorecard' && (
+        <CytivaScorecards scorecards={scorecards} excluded={excludedFromScorecards} />
       )}
 
       <ConfirmDialog

@@ -399,7 +399,41 @@ export async function resetCytivaDaySession(): Promise<{ currentQuestion: number
   return res.json();
 }
 
-export async function getCytivaDayEntries(): Promise<{ entries: CytivaDayEntry[]; totalQuestions: number }> {
+export interface CytivaScorecardCategory {
+  category: string;
+  correct: number;
+  answered: number;
+  total: number;
+  percent: number;
+  level: string | null;
+}
+
+// `level` is null while the participant's quiz is still in progress.
+export interface CytivaScorecard {
+  id: string;
+  rank: number;
+  name: string;
+  status: 'in-progress' | 'completed';
+  categories: CytivaScorecardCategory[];
+  correct: number;
+  answered: number;
+  total: number;
+  score: number;
+  maxScore: number;
+  percent: number;
+  level: string | null;
+  totalTimeSeconds: number;
+  completedAt: string | null;
+}
+
+export interface CytivaDayEntriesResponse {
+  entries: CytivaDayEntry[];
+  totalQuestions: number;
+  scorecards: CytivaScorecard[];
+  excludedFromScorecards: number;
+}
+
+export async function getCytivaDayEntries(): Promise<CytivaDayEntriesResponse> {
   const res = await fetch('/api/cytiva-day/entries');
   if (res.status === 401 || res.status === 403) {
     throw new ApiError('Session expired', { status: res.status });
@@ -423,6 +457,15 @@ export async function exportCytivaDayEntries(): Promise<Blob> {
     throw new ApiError('Session expired', { status: res.status });
   }
   if (!res.ok) throw new ApiError('Failed to export quiz submissions', { status: res.status });
+  return res.blob();
+}
+
+export async function exportCytivaScorecards(id?: string): Promise<Blob> {
+  const res = await fetch(`/api/cytiva-day/scorecard${id ? `?id=${encodeURIComponent(id)}` : ''}`);
+  if (res.status === 401 || res.status === 403) {
+    throw new ApiError('Session expired', { status: res.status });
+  }
+  if (!res.ok) throw new ApiError(await parseErrorMessage(res, 'Failed to download the scorecard'), { status: res.status });
   return res.blob();
 }
 
